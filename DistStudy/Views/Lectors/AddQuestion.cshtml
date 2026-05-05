@@ -1,0 +1,37 @@
+﻿@model DistStudy.Models.AddQuestionViewModel
+
+<h1 class="text-center">Добавить вопрос</h1>
+@{
+    string? mess = Context.Session.GetString("err");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-danger"> @mess  </h2>
+        Context.Session.SetString("err", "");
+    }
+}
+<div class="row">
+    <div class="offset-md-3 col-md-6 offset-md-3 col-12">
+        <a class="btn btn-light" asp-controller="Lectors" asp-action="Index">Назад</a>
+        <form method="post">
+            <div class="mt-3">
+                <label class="form-label">Текст вопроса</label>
+                <input type="text" class="form-control" asp-for="QText" />
+            </div>  
+            <div class="mt-3">
+                <label class="form-label">Верный ответ</label>
+                <input type="text" class="form-control" asp-for="AnswerRight" />
+            </div>  
+             <div class="mt-3">
+                <label class="form-label">Неверный ответ</label>
+                <input type="text" class="form-control" asp-for="AnswerWrong" />
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Неверный ответ</label>
+                <input type="text" class="form-control" asp-for="AnswerWrong2" />
+            </div>            
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>

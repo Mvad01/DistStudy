@@ -1,0 +1,46 @@
+﻿@model List<DistStudy.Models.TestTheme>
+<h1 class="text-center">Тесты</h1>
+@{
+    string? mess = Context.Session.GetString("success");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-success"> @mess  </h2>
+        Context.Session.SetString("success", "");
+    }
+}
+<div class="row mt-5 mb-3" >
+    <div class="col-md-12 col-12">
+        <form asp-controller="Lectors" asp-action="ShowTests" class="form d-flex align-items-center">
+            <input name="searchString" class="form-control mr-sm-2" type="search" placeholder="Найти" aria-label="Поиск">
+            <button class="btn btn-info" type="submit">Поиск</button>
+        </form>
+    </div>    
+</div>
+<div class="row">
+    <div class="col-md-12 col-12">
+        <a class="btn btn-success" asp-controller="Lectors" asp-action="AddTest">Добавить</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Название</th>   
+                    <th>Дисциплина</th>   
+                    <th />
+                    <th />
+                    <th />                    
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var test in Model)
+                {
+                    <tr>
+                       <td>@test.Title</td>  
+                       <td>@test.Discipline.Title</td>  
+                       <td> <a class="btn btn-info" asp-controller="Lectors" asp-action="ShowQA" asp-route-id="@test.Id">Вопросы и ответы</a> </td>
+                       <td> <a class="btn btn-info" asp-controller="Lectors" asp-action="ShowStudents" asp-route-id="@test.Id">Доступ и результаты</a> </td>
+                       <td> <a class="btn btn-danger" asp-controller="Lectors" asp-action="DeleteTest" asp-route-id="@test.Id">Удалить</a> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

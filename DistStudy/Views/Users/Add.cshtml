@@ -1,0 +1,40 @@
+﻿
+@model DistStudy.Models.AddUserViewModel
+
+<h1 class="text-center">Добавить пользователя</h1>
+@{
+    string? mess = Context.Session.GetString("err");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-danger"> @mess  </h2>
+        Context.Session.SetString("err", "");
+    }
+}
+<div class="row">
+    <div class="offset-md-3 col-md-6 offset-md-3 col-12">
+        <a class="btn btn-light" asp-controller="Users" asp-action="Dashboard">Назад</a>
+        <form method="post">
+            <div class="mt-3">
+                <label class="form-label">Логин</label>
+                <input type="text" class="form-control" asp-for="Login" />
+            </div>
+            <div class="mt-3">
+                <label class="form-label">Пароль</label>
+                <input type="text" class="form-control" asp-for="Pass" />
+            </div>
+            <div class="mt-3">
+                <div class="form-group">
+                    <label class="form-label">Роль</label>
+                    <select class="form-control" asp-for="Role">
+                        <option value="user">lector</option>
+                        <option value="user">student</option>
+                        <option value="admin">admin</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mt-3">
+                <button type="submit" class="btn btn-primary">Сохранить</button>
+            </div>
+        </form>
+    </div>
+</div>

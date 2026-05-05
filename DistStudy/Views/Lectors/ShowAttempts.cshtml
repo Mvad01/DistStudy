@@ -1,0 +1,31 @@
+﻿@model List<DistStudy.Models.Attempt>
+<h1 class="text-center">Прохождение теста</h1>
+@{
+    string? mess = Context.Session.GetString("success");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-success"> @mess  </h2>
+        Context.Session.SetString("success", "");
+    }
+}
+<div class="row">
+    <div class="offset-md-4 col-md-4 offset-md-4 col-12">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Дата</th>
+                    <th>Оценка</th>                    
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var attempt in Model)
+                {
+                    <tr>
+                        <td>@attempt.TestDate</td>
+                        <td>@attempt.Mark</td>                        
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

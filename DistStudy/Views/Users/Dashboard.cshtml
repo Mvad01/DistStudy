@@ -1,0 +1,44 @@
+﻿@model List<DistStudy.Models.User>
+<h1 class="text-center">Пользователи</h1>
+@{
+    string? mess = Context.Session.GetString("success");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-success"> @mess  </h2>
+        Context.Session.SetString("success", "");
+    }
+}
+<div class="row mt-5 mb-3" >
+    <div class="offset-md-4 col-md-4 offset-md-4 col-12">
+        <form asp-controller="Users" asp-action="Dashboard" class="form d-flex align-items-center">
+            <input name="searchString" class="form-control mr-sm-2" type="search" placeholder="Найти" aria-label="Поиск">
+            <button class="btn btn-info" type="submit">Поиск</button>
+        </form>
+    </div>    
+</div>
+<div class="row">
+    <div class="offset-md-4 col-md-4 offset-md-4 col-12">
+        <a class="btn btn-success" asp-controller="Users" asp-action="Add">Добавить</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Логин</th>
+                    <th>Роль</th>
+                    <th />
+                    <th />
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var user in Model)
+                {
+                    <tr>
+                        <td>@user.Login</td>
+                        <td>@user.Role</td>
+                        <td> <a class="btn btn-info" asp-controller="Users" asp-action="EditUser" asp-route-id="@user.Id">Изменить</a> </td>
+                        <td> <a class="btn btn-danger" asp-controller="Users" asp-action="DeleteUser" asp-route-id="@user.Id">Удалить</a> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

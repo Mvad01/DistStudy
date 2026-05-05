@@ -1,0 +1,51 @@
+﻿@model DistStudy.Models.QAViewModel
+<h1 class="text-center">Тесты</h1>
+@{
+    string? mess = Context.Session.GetString("success");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-success"> @mess  </h2>
+        Context.Session.SetString("success", "");
+    }
+}
+<div class="row">
+    <div class="offset-md-1 col-md-10 offset-md-1 col-12">
+        <a class="btn btn-success" asp-controller="Lectors" asp-action="AddQuestion" >Добавить</a>
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Текст вопроса</th>   
+                    <th>Ответы</th>                       
+                    <th />
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var quest in Model.Questions)
+                {
+                    <tr>
+                        <td>@quest.QText</td>  
+                        <td>
+                            @foreach(var ans in Model.Answers)
+                            {
+                                if(ans.Question.Id == quest.Id)
+                                {
+                                    if (ans.Status) 
+                                        {
+                                        <span>@ans.AText </span> <span> , верный </span> 
+                                        <br />
+                                        }                                    
+                                    else
+                                    {
+                                        <span> @ans.AText </span> <span> , неверный </span> 
+                                        <br />
+                                    }                                    
+                                }
+                            }
+                        </td>                        
+                       <td> <a class="btn btn-danger" asp-controller="Lectors" asp-action="DeleteQuestion" asp-route-id="@quest.Id">Удалить</a> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

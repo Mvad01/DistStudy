@@ -1,0 +1,36 @@
+﻿@model List<DistStudy.Models.TestTheme>
+<h1 class="text-center">Мои тесты</h1>
+@{
+    string? mess = Context.Session.GetString("success");
+    if (!string.IsNullOrEmpty(mess))
+    {
+        <h2 class="text-center mt-3 mb-3 text-success"> @mess  </h2>
+        Context.Session.SetString("success", "");
+    }
+}
+<div class="row">
+    <div class="col-md-12 col-12">        
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Название</th>
+                    <th>Дисциплина</th>
+                    <th />
+                    <th />
+                    <th />
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var test in Model)
+                {
+                    <tr>
+                        <td>@test.Title</td>
+                        <td>@test.Discipline.Title</td>
+                        <td> <a class="btn btn-info" asp-controller="Students" asp-action="StartTest" asp-route-id="@test.Id">Пройти</a> </td>
+                        <td> <a class="btn btn-info" asp-controller="Students" asp-action="ShowAttempts" asp-route-id="@test.Id">Результаты</a> </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
